@@ -35,7 +35,7 @@ jobs:
           - name: current
             ruby: '3.3'
             gemfile: Gemfile
-          - name: next
+          - name: dual-boot-rails-next-version
             ruby: '3.3'
             gemfile: Gemfile.next
     env:
