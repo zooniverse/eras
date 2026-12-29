@@ -7,7 +7,7 @@ class UserGroupMemberStatsBreakdownSerializer
     @group_member_classification_counts = counts_scope
   end
 
-  def as_json(_options)
+  def as_json(_options={})
     {
       group_member_stats_breakdown: counts_grouped_by_user.sort_by { |member_stat| member_stat[:count] }.reverse
     }
