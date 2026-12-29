@@ -331,7 +331,7 @@ DEPENDENCIES
   puma (~> 6.0)
   pundit
   rack-cors
-  rails (~> 7.1.0)
+  rails (= 7.1.6)
   rspec-rails
   rubocop
   sentry-rails

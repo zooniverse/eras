@@ -9,10 +9,10 @@ end
 
 if next?
   gem 'puma', '~> 6.0'
-  gem 'rails', '~> 7.1.0'
+  gem 'rails', '7.1.6'
 else
   gem 'puma', '~> 5.6'
-  gem 'rails', '~> 7.0'
+  gem 'rails', '7.0.10'
   # Use composite_primary_keys for Active Record. Not needed for Rails 7.1+ as it is now included in Rails.
   gem 'composite_primary_keys'
 end
