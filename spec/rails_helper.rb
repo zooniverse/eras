@@ -29,7 +29,11 @@ rescue ActiveRecord::PendingMigrationError => e
   abort e.to_s.strip
 end
 RSpec.configure do |config|
-  config.fixture_path = "#{Rails.root}/spec/fixtures"
+  if NextRails.next?
+    config.fixture_paths = ["#{Rails.root}/spec/fixtures"]
+  else
+    config.fixture_path = "#{Rails.root}/spec/fixtures"
+  end
 
   # If you're not using ActiveRecord, or you'd prefer not to run each of your
   # examples within a transaction, remove the following line or assign false

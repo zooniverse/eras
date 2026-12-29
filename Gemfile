@@ -15,8 +15,14 @@ gem 'panoptes-client'
 gem 'pg', '~> 1.1'
 # Use the Puma web server [https://github.com/puma/puma]
 gem 'puma', '~> 6.0'
+# Lock to 2.6 (which is compatible with both Activesupport 7.1 and ActiveSupport 7.2) . ActiveSupport 7.2 on initial update will bump json to 3.x, AND 7.2 passes quirks_mode to JSON, which json 3.x removed
+gem 'json', '~> 2.6'
 gem 'pundit'
-gem 'rails', '~> 7.1.0'
+if next?
+  gem 'rails', '~> 7.2.4'
+else
+  gem 'rails', '~> 7.1.0'
+end
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin AJAX possible
 gem 'rack-cors'
 gem 'sentry-rails'
