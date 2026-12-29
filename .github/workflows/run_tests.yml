@@ -33,8 +33,7 @@ jobs:
       matrix:
         gemfile:
           - Gemfile
-        ruby:
-          - 3.3
+          - Gemfile.next
 
     steps:
       - name: Checkout code
