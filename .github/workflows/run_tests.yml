@@ -38,6 +38,8 @@ jobs:
           - name: next
             ruby: '3.3'
             gemfile: Gemfile.next
+    env:
+      BUNDLE_GEMFILE: ${{ matrix.gemfile }}
 
     steps:
       - name: Checkout code
