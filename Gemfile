@@ -19,7 +19,7 @@ gem 'puma', '~> 6.0'
 gem 'json', '~> 2.6'
 gem 'pundit'
 if next?
-  gem 'rails', '~> 7.2.0'
+  gem 'rails', '~> 7.2.4'
 else
   gem 'rails', '~> 7.1.0'
 end
