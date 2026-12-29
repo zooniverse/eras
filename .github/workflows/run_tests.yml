@@ -31,9 +31,13 @@ jobs:
     continue-on-error: true
     strategy:
       matrix:
-        gemfile:
-          - Gemfile
-          - Gemfile.next
+        include:
+          - name: current
+            ruby: '3.3'
+            gemfile: Gemfile
+          - name: next
+            ruby: '3.3'
+            gemfile: Gemfile.next
 
     steps:
       - name: Checkout code
