@@ -31,10 +31,15 @@ jobs:
     continue-on-error: true
     strategy:
       matrix:
-        gemfile:
-          - Gemfile
-        ruby:
-          - 3.3
+        include:
+          - name: current
+            ruby: '3.3'
+            gemfile: Gemfile
+          - name: dual-boot-rails-next-version
+            ruby: '3.3'
+            gemfile: Gemfile.next
+    env:
+      BUNDLE_GEMFILE: ${{ matrix.gemfile }}
 
     steps:
       - name: Checkout code
