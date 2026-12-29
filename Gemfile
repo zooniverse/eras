@@ -3,16 +3,32 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
+def next?
+  File.basename(__FILE__) == "Gemfile.next"
+end
+
+gem 'next_rails'
+
 # Reduces boot times through caching; required in config/boot.rb
 gem 'bootsnap', require: false
-gem 'composite_primary_keys'
+unless next?
+  gem 'composite_primary_keys'
+end
 gem 'panoptes-client'
 # Use postgresql as the database for Active Record
 gem 'pg', '~> 1.1'
 # Use the Puma web server [https://github.com/puma/puma]
-gem 'puma', '~> 5.6'
+if next?
+  gem 'puma', '~> 6.0'
+else
+  gem 'puma', '~> 5.6'
+end
 gem 'pundit'
-gem 'rails', '~> 7.0'
+if next?
+  gem 'rails', '~> 7.1.0'
+else
+  gem 'rails', '~> 7.0'
+end
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin AJAX possible
 gem 'rack-cors'
 gem 'sentry-rails'
