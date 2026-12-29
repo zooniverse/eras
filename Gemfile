@@ -7,28 +7,24 @@ def next?
   File.basename(__FILE__) == "Gemfile.next"
 end
 
-gem 'next_rails'
+if next?
+  gem 'puma', '~> 6.0'
+  gem 'rails', '~> 7.1.0'
+else
+  gem 'puma', '~> 5.6'
+  gem 'rails', '~> 7.0'
+  # Use composite_primary_keys for Active Record. Not needed for Rails 7.1+ as it is now included in Rails.
+  gem 'composite_primary_keys'
+end
 
 # Reduces boot times through caching; required in config/boot.rb
 gem 'bootsnap', require: false
-unless next?
-  gem 'composite_primary_keys'
-end
+gem 'next_rails'
 gem 'panoptes-client'
 # Use postgresql as the database for Active Record
 gem 'pg', '~> 1.1'
 # Use the Puma web server [https://github.com/puma/puma]
-if next?
-  gem 'puma', '~> 6.0'
-else
-  gem 'puma', '~> 5.6'
-end
 gem 'pundit'
-if next?
-  gem 'rails', '~> 7.1.0'
-else
-  gem 'rails', '~> 7.0'
-end
 # Use Rack CORS for handling Cross-Origin Resource Sharing (CORS), making cross-origin AJAX possible
 gem 'rack-cors'
 gem 'sentry-rails'
