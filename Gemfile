@@ -14,7 +14,7 @@ gem 'panoptes-client'
 # Use postgresql as the database for Active Record
 gem 'pg', '~> 1.1'
 # Use the Puma web server [https://github.com/puma/puma]
-gem 'puma', '~> 6.0'
+gem 'puma', '~> 7.2'
 # Lock to 2.6 (which is compatible with both Activesupport 7.1 and ActiveSupport 7.2) . ActiveSupport 7.2 on initial update will bump json to 3.x, AND 7.2 passes quirks_mode to JSON, which json 3.x removed
 gem 'json', '~> 2.6'
 gem 'pundit'
