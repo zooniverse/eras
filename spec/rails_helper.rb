@@ -2,7 +2,7 @@
 
 require 'simplecov'
 SimpleCov.start do
-  add_filter '/spec/'
+  skip '/spec/'
 end
 # This file is copied to spec/ when you run 'rails generate rspec:install'
 require 'spec_helper'
@@ -29,11 +29,7 @@ rescue ActiveRecord::PendingMigrationError => e
   abort e.to_s.strip
 end
 RSpec.configure do |config|
-  if NextRails.next?
-    config.fixture_paths = ["#{Rails.root}/spec/fixtures"]
-  else
-    config.fixture_path = "#{Rails.root}/spec/fixtures"
-  end
+  config.fixture_paths = ["#{Rails.root}/spec/fixtures"]
 
   # If you're not using ActiveRecord, or you'd prefer not to run each of your
   # examples within a transaction, remove the following line or assign false

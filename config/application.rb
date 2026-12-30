@@ -13,7 +13,7 @@ module Eras
     attr_accessor :commit_id
 
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.1
+    config.load_defaults 7.2
 
     # Configuration for the application, engines, and railties goes here.
     #

@@ -26,6 +26,30 @@ docker-compose run --rm eras rake db:setup:development
 docker-compose run  --rm -e RAILS_ENV=test eras bundle exec rspec
 ```
 
+## TROUBLESHOOTING Post-Rails 7.2
+As of Rails 7.1, when running
+```
+rails db:migrate
+OR
+docker-compose run --rm eras rails db:migrate
+```
+the schemas of the timescaledb extension gets dumped (when they should be ignored by schemadumper) which leads to issues when running tests in CI. 
+
+A current workaround is to manually REMOVE the following 7 lines from `schema.rb`
+```
+  create_schema "_timescaledb_cache"
+  create_schema "_timescaledb_catalog"
+  create_schema "_timescaledb_config"
+  create_schema "_timescaledb_functions"
+  create_schema "_timescaledb_internal"
+  create_schema "timescaledb_experimental"
+  create_schema "timescaledb_information"
+``` 
+after a `rails db:migrate` is run. 
+
+There is a fix in Rails that has not been released yet as of Dec 30, 2026. 
+Rails PR for the fix found here: https://github.com/rails/rails/pull/58878
+
 ## Running Dual Booted App Locally With Docker
 Set up using https://github.com/ombulabs/claude-code_dual-boot-skill which uses https://github.com/fastruby/next_rails `next_rails` gem  
 

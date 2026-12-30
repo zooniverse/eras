@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_09_15_204341) do
+ActiveRecord::Schema[7.2].define(version: 2026_09_15_204341) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
   enable_extension "timescaledb"
@@ -56,5 +56,4 @@ ActiveRecord::Schema[7.0].define(version: 2026_09_15_204341) do
     t.datetime "updated_at", null: false
     t.index ["event_time"], name: "comment_events_event_time_idx", order: :desc
   end
-
 end
