@@ -110,7 +110,7 @@ namespace :db do
 
     ActiveRecord::Base.lease_connection.execute <<-SQL
       CREATE MATERIALIZED VIEW IF NOT EXISTS daily_user_classification_count_and_time
-      WITH (timescaledb.continuous 
+      WITH (timescaledb.continuous
       ) AS
       SELECT time_bucket('1 day', event_time) AS day,
             user_id,
