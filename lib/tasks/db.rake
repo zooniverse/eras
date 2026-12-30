@@ -26,8 +26,7 @@ namespace :db do
   task create_continuous_aggregate_views: :environment do
     ActiveRecord::Base.lease_connection.execute <<-SQL
       CREATE MATERIALIZED VIEW IF NOT EXISTS daily_classification_count
-      WITH (timescaledb.continuous, 
-      timescaledb.materialized_only = true) AS
+      WITH (timescaledb.continuous) AS
       SELECT time_bucket('1 day', event_time) AS day,
             count(*) as classification_count
       FROM classification_events
@@ -36,8 +35,7 @@ namespace :db do
 
     ActiveRecord::Base.lease_connection.execute <<-SQL
       CREATE MATERIALIZED VIEW IF NOT EXISTS daily_classification_count_per_workflow
-      WITH (timescaledb.continuous, 
-      timescaledb.materialized_only = true) AS
+      WITH (timescaledb.continuous) AS
       SELECT time_bucket('1 day', event_time) AS day,
       workflow_id,
             count(*) as classification_count
@@ -47,8 +45,7 @@ namespace :db do
 
     ActiveRecord::Base.lease_connection.execute <<-SQL
       CREATE MATERIALIZED VIEW IF NOT EXISTS daily_classification_count_and_time_per_project
-      WITH (timescaledb.continuous, 
-      timescaledb.materialized_only = true) AS
+      WITH (timescaledb.continuous) AS
       SELECT time_bucket('1 day', event_time) AS day,
       project_id,
         count(*) as classification_count,
@@ -89,8 +86,7 @@ namespace :db do
 
     ActiveRecord::Base.lease_connection.execute <<-SQL
       CREATE MATERIALIZED VIEW IF NOT EXISTS daily_user_classification_count_and_time_per_workflow
-      WITH (timescaledb.continuous, 
-      timescaledb.materialized_only = true) AS
+      WITH (timescaledb.continuous) AS
       SELECT time_bucket('1 day', event_time) AS day,
             user_id,
             workflow_id,
@@ -102,8 +98,7 @@ namespace :db do
 
     ActiveRecord::Base.lease_connection.execute <<-SQL
       CREATE MATERIALIZED VIEW IF NOT EXISTS daily_user_classification_count_and_time_per_project
-      WITH (timescaledb.continuous, 
-      timescaledb.materialized_only = true) AS
+      WITH (timescaledb.continuous) AS
       SELECT time_bucket('1 day', event_time) AS day,
             user_id,
             project_id,
@@ -115,8 +110,8 @@ namespace :db do
 
     ActiveRecord::Base.lease_connection.execute <<-SQL
       CREATE MATERIALIZED VIEW IF NOT EXISTS daily_user_classification_count_and_time
-      WITH (timescaledb.continuous, 
-      timescaledb.materialized_only = true) AS
+      WITH (timescaledb.continuous 
+      ) AS
       SELECT time_bucket('1 day', event_time) AS day,
             user_id,
             count(*) as classification_count,
