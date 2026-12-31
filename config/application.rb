@@ -15,6 +15,8 @@ module Eras
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.2
 
+    # config.active_support.to_time_preserves_timezone = :offset
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files

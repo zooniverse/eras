@@ -26,7 +26,8 @@ docker-compose run --rm eras rake db:setup:development
 docker-compose run  --rm -e RAILS_ENV=test eras bundle exec rspec
 ```
 
-## TROUBLESHOOTING Post-Rails 7.2
+## TROUBLESHOOTING 
+### Post-Rails 7.1
 As of Rails 7.1, when running
 ```
 rails db:migrate
@@ -35,7 +36,7 @@ docker-compose run --rm eras rails db:migrate
 ```
 the schemas of the timescaledb extension gets dumped (when they should be ignored by schemadumper) which leads to issues when running tests in CI. 
 
-A current workaround is to manually REMOVE the following 7 lines from `schema.rb`
+A current workaround is to manually REMOVE the following 7 lines from schema.rb`
 ```
   create_schema "_timescaledb_cache"
   create_schema "_timescaledb_catalog"
@@ -49,6 +50,16 @@ after a `rails db:migrate` is run.
 
 There is a fix in Rails that has not been released yet as of Dec 30, 2026. 
 Rails PR for the fix found here: https://github.com/rails/rails/pull/58878
+
+### Post Rails 8.0
+Starting Rails 8, running `db:migrate` on a fresh database will load schema before running migrations.
+Since our schema.rb only captures the tables but not continuous aggregates or tables being hypertables, on a fresh local run, you will run into errors regarding missing tables/continuous aggregates. 
+
+If running into errors of missing tables/continuous aggregates run the following:
+```
+docker-compose run --rm eras rake db:setup:development
+```
+See: https://guides.rubyonrails.org/8_0_release_notes.html#active-record-notable-changes for more info. 
 
 ## Running Dual Booted App Locally With Docker
 Set up using https://github.com/ombulabs/claude-code_dual-boot-skill which uses https://github.com/fastruby/next_rails `next_rails` gem  
