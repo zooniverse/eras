@@ -13,8 +13,10 @@ module Eras
     attr_accessor :commit_id
 
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.2
+    config.load_defaults 8.0
 
+    # Override: keep Rails 7 to_time behavior (offset only). load_defaults 8.0 sets :zone,
+    # which is the Rails 8.1 behavior. Rails 8.0 warns about this setting until 8.1.
     config.active_support.to_time_preserves_timezone = :offset
 
     # Configuration for the application, engines, and railties goes here.
