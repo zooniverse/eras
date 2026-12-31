@@ -15,8 +15,7 @@ module Eras
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.2
 
-    # Rails 8.0 warns unless this is :zone; 7.2 accepts it too. Remove once load_defaults is 8.0.
-    config.active_support.to_time_preserves_timezone = :zone
+    config.active_support.to_time_preserves_timezone = :offset
 
     # Configuration for the application, engines, and railties goes here.
     #
