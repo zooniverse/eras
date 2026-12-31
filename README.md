@@ -36,7 +36,7 @@ docker-compose run --rm eras rails db:migrate
 ```
 the schemas of the timescaledb extension gets dumped (when they should be ignored by schemadumper) which leads to issues when running tests in CI. 
 
-A current workaround is to manually REMOVE the following 7 lines from schema.rb`
+A current workaround is to manually REMOVE the following 7 lines from `schema.rb`
 ```
   create_schema "_timescaledb_cache"
   create_schema "_timescaledb_catalog"
