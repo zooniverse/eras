@@ -110,7 +110,8 @@ namespace :db do
 
     ActiveRecord::Base.lease_connection.execute <<-SQL
       CREATE MATERIALIZED VIEW IF NOT EXISTS daily_user_classification_count_and_time
-      WITH (timescaledb.continuous) AS
+      WITH (timescaledb.continuous
+      ) AS
       SELECT time_bucket('1 day', event_time) AS day,
             user_id,
             count(*) as classification_count,
@@ -278,5 +279,5 @@ namespace :db do
   end
 
   desc 'Setup development database'
-  task 'setup:development': %w[db:create db:schema:load db:create_classifications_hypertable db:create_comments_hypertable db:create_continuous_aggregate_views]
+  task 'setup:development': %w[db:create db:schema:load db:create_classifications_hypertable db:create_comments_hypertable db:create_classification_user_groups_hypertable db:create_continuous_aggregate_views]
 end
